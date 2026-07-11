@@ -21,30 +21,35 @@
 
 <h2>Information Collection and Use</h2>
 
-<p>The app does not collect personally identifiable information directly from you, unless you choose to link a Google or Apple account to sync your progress across devices — see “Account Linking &amp; Data Sync” below. Third-party services used by the app may also collect information as described below.</p>
+<p>By default, the app does not ask you for any personal information. Game progress and settings are stored locally on your device. If you choose to link a Google or Apple account (optional, for backing up progress), we receive limited account information as described under <strong>Accounts and Cloud Sync</strong> below. Third-party services used by the app may also collect information as described below.</p>
 
 <h2>Data Stored on Your Device</h2>
 
 <p>The app saves the following locally on your device:</p>
 <ul>
   <li>Level progress and puzzle state</li>
+  <li>Daily challenge completion and streaks</li>
   <li>App settings (sounds, vibration, tutorials seen)</li>
 </ul>
-<p>This data is not uploaded to our servers, unless you choose to link a Google or Apple account to sync your progress across devices — see below.</p>
+<p>This data stays on your device unless you link an account, in which case a copy of your game progress is backed up to our cloud database (see <strong>Accounts and Cloud Sync</strong>).</p>
 
-<h2>Account Linking &amp; Data Sync</h2>
+<h2>Accounts and Cloud Sync</h2>
 
-<p>Logic Equations lets you optionally link a Google or Apple account to back up and sync your game progress across your devices. This is never required to play the game.</p>
+<p>The app uses Firebase Authentication. When you first launch the app, an anonymous account (a random user ID not linked to your identity) is created so the app can read daily puzzle content securely.</p>
 
-<p>If you choose to link an account, we collect:</p>
+<p>Optionally, you can link your Google or Apple account under <strong>Options → Link account to sync</strong> to back up your progress and restore it on other devices. If you do, we receive and store:</p>
 <ul>
-  <li>Your name and email address, as provided by Google or Apple sign-in</li>
-  <li>A unique account identifier used to associate your data with your account</li>
+  <li>Your account email address and display name (as provided by Google or Apple)</li>
+  <li>Your game progress (completed levels, daily challenge history, remaining free hints), stored in Google Cloud Firestore under your user ID</li>
 </ul>
 
-<p>Once linked, your game progress (levels completed, daily challenge history, in-progress puzzles, and hint balance) is stored securely in Firebase (Google Cloud), associated with your account, so it can be restored on any device where you sign in with the same account. This data is encrypted in transit and is not shared with third parties beyond the service providers (Firebase) that process it on our behalf to operate the app.</p>
+<p>We use this data only to provide progress backup and restore. We do not sell it, use it for advertising, or share it with anyone other than Google Firebase, which hosts the data. If you never link an account, no game progress leaves your device.</p>
 
-<p>If you don't link an account, none of this applies — your progress stays only on your device.</p>
+<h2>Account and Data Deletion</h2>
+
+<p>You can permanently delete your linked account and all cloud-stored data at any time inside the app: <strong>Options → tap your linked account → Delete Account &amp; Data</strong>. This deletes your Firestore progress backup and your Firebase Authentication user, and resets local progress on the device.</p>
+
+<p>You can also request deletion by emailing <a href="mailto:johnnyowayed.dev@gmail.com">johnnyowayed.dev@gmail.com</a> from the linked email address, and we will delete the account and associated data within 30 days. See the <a href="./account-deletion.html">account deletion page</a> for details.</p>
 
 <h2>Third-Party Services</h2>
 
@@ -54,9 +59,9 @@
   <li>Firebase Analytics (app usage analytics)</li>
   <li>Firebase Crashlytics (crash reporting)</li>
   <li>Firebase Cloud Messaging (push notifications)</li>
-  <li>Firebase Authentication (optional Google/Apple account sign-in)</li>
-  <li>Cloud Firestore (optional progress sync storage, only if you link an account)</li>
-  <li>Google Play Billing (in-app purchases)</li>
+  <li>Firebase Authentication (anonymous sign-in and optional Google/Apple account linking)</li>
+  <li>Google Cloud Firestore (daily puzzle content and optional progress backup)</li>
+  <li>Google Play Billing / Apple App Store (in-app purchases)</li>
 </ul>
 
 <p>These services may collect information such as:</p>
@@ -65,7 +70,6 @@
   <li>App usage statistics</li>
   <li>Crash logs and diagnostics</li>
   <li>Advertising identifiers</li>
-  <li>Account information and synced progress, only if you link a Google or Apple account</li>
 </ul>
 
 <p>Each provider processes data under its own privacy policy:</p>
@@ -96,13 +100,7 @@
 
 <h2>In-App Purchases</h2>
 
-<p>The app offers an optional one-time "Remove Ads" purchase, processed entirely through Google Play Billing. We do not collect or store your payment details — Google handles the transaction and shares only the purchase status (e.g. completed, restored) with the app so it can unlock the ad-free experience on your device.</p>
-
-<h2>Account &amp; Data Deletion</h2>
-
-<p>If you've linked a Google or Apple account, you can permanently delete it and all synced data at any time from within the app: <strong>Options → Account → Delete Account &amp; Data</strong>. This removes your account identity and cloud-stored progress immediately and cannot be undone.</p>
-
-<p>If you're unable to access the app, you can request deletion of your account and associated data by emailing <a href="mailto:johnnyowayed.dev@gmail.com">johnnyowayed.dev@gmail.com</a> with the subject line "Account Deletion Request." We will process your request within 30 days.</p>
+<p>The app offers an optional one-time "Remove Ads" purchase, processed entirely through Google Play Billing (Android) or the Apple App Store (iOS). We do not collect or store your payment details — Google or Apple handles the transaction and shares only the purchase status (e.g. completed, restored) with the app so it can unlock the ad-free experience on your device.</p>
 
 <h2>Children's Privacy</h2>
 
@@ -114,7 +112,7 @@
 
 <h2>Contact Us</h2>
 
-<p>If you have questions about this policy, want to request deletion of your account and data, or want to request access to or deletion of data held by third-party providers, contact:</p>
+<p>If you have questions about this policy or want to request access to or deletion of data held by third-party providers, contact:</p>
 
 <p><strong><a href="mailto:johnnyowayed.dev@gmail.com">johnnyowayed.dev@gmail.com</a></strong></p>
 
